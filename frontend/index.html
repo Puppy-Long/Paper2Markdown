@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paper2Markdown</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main id="landing" class="landing">
+      <section class="landing-copy">
+        <h1>Paper2Markdown</h1>
+        <p class="lead">Your Next Research Assistance</p>
+        <button id="tryButton" class="primary-button">Try</button>
+      </section>
+    </main>
+
+    <main id="workspace" class="workspace" hidden>
+      <section class="workspace-module reader-module">
+        <div class="module-heading"><h2>ARTICLE</h2></div>
+        <section id="readerCard" class="glass-card reader-card is-empty" tabindex="0">
+          <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden />
+          <div id="pdfEmpty" class="upload-target">
+            <div class="plus-ring" aria-hidden="true"></div>
+            <p>Click to upload PDFs.</p>
+          </div>
+          <div id="pdfViewport" class="pdf-viewport" hidden>
+            <iframe id="pdfFrame" class="pdf-frame" title="Uploaded PDF"></iframe>
+          </div>
+        </section>
+      </section>
+
+      <section class="workspace-module note-module">
+        <div class="module-heading note-heading">
+          <h2>NOTES</h2>
+          <div class="run-meta">
+            <span id="runState">Waiting for uploads</span>
+            <span id="runId" class="run-id"></span>
+          </div>
+        </div>
+        <section class="glass-card note-card">
+          <article id="noteContent" class="note-content">
+            <section>
+              <h3>Process</h3>
+              <p class="muted">Waiting for upload.</p>
+            </section>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <template id="credentialTemplate">
+      <section class="credential-panel">
+        <h3>Credentials for document services</h3>
+        <p class="muted">Enter MinerU and DeepSeek API keys after uploading PDFs. The credentials are temporarily stored in memory for the current execution and WON'T be written to your disks.</p>
+        <form id="credentialForm">
+          <label>
+            <span>MinerU:</span>
+            <input id="mineruToken" type="password" autocomplete="off" required />
+          </label>
+          <label>
+            <span>DeepSeek:</span>
+            <input id="deepseekKey" type="password" autocomplete="off" required />
+          </label>
+          <button class="primary-button" type="submit">Start</button>
+        </form>
+      </section>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

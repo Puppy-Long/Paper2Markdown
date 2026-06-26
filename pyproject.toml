@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper2markdown"
+version = "0.2.0"
+description = "Convert academic PDFs into structured Markdown."
+readme = "readme.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "python-multipart>=0.0.20,<1",
+  "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.3,<9", "httpx>=0.28,<1"]
+
+[project.scripts]
+paper2markdown = "paper2markdown.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "sources"}
+
+[tool.setuptools.packages.find]
+where = ["sources"]
+
+[tool.pytest.ini_options]
+pythonpath = ["sources"]
+testpaths = ["tests"]
+addopts = "--basetemp=runtime/pytest"
